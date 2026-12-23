@@ -2,6 +2,7 @@ import { Orbitron, Rajdhani } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import ScrollReveal from "@/components/ScrollReveal";
 
 const orbitron = Orbitron({
   variable: "--font-orbitron",
@@ -25,6 +26,7 @@ export default function RootLayout({ children }) {
     <html lang="fr" className={`${orbitron.variable} ${rajdhani.variable}`} suppressHydrationWarning>
       <body>
         <div className="app-wrapper">
+          <ScrollReveal />
           <Header />
           <main className="main-content">
             {children}

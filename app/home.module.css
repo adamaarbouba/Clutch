@@ -793,3 +793,110 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ===== UI refresh: hero entrance + ambient motion ===== */
+.heroBadge,
+.heroTitle,
+.heroDescription,
+.heroButton,
+.heroStats,
+.heroVisual {
+  animation: heroIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.heroBadge { animation-delay: 0.05s; }
+.heroTitle { animation-delay: 0.18s; }
+.heroDescription { animation-delay: 0.32s; }
+.heroButton { animation-delay: 0.45s; }
+.heroStats { animation-delay: 0.58s; }
+.heroVisual { animation-name: heroInRight; animation-delay: 0.4s; }
+
+@keyframes heroIn {
+  from { opacity: 0; transform: translateY(26px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes heroInRight {
+  from { opacity: 0; transform: translateX(40px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+
+.heroTitleGradient {
+  background-size: 220% 220%;
+  animation: titleShift 7s ease-in-out infinite;
+  filter: drop-shadow(0 0 22px rgba(139, 92, 246, 0.35));
+}
+@keyframes titleShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Drifting aurora glows in the existing blue / violet / pink */
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 560px;
+  height: 560px;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.35;
+  pointer-events: none;
+  z-index: 1;
+  will-change: transform;
+}
+.hero::before {
+  top: -120px;
+  left: -120px;
+  background: #3b82f6;
+  animation: drift 16s ease-in-out infinite alternate;
+}
+.hero::after {
+  bottom: -160px;
+  right: -100px;
+  background: #ec4899;
+  opacity: 0.25;
+  animation: drift 20s ease-in-out infinite alternate-reverse;
+}
+@keyframes drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(90px, 60px, 0) scale(1.15); }
+}
+
+.heroButton {
+  position: relative;
+  overflow: hidden;
+}
+.heroButton::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.heroButton:hover::after { left: 130%; }
+.heroButton:hover .buttonIcon { transform: translateX(4px); }
+.buttonIcon { transition: transform 0.3s ease; }
+
+.statValue { font-variant-numeric: tabular-nums; }
+.spotlightCard { animation: floatY 6s ease-in-out infinite; }
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.scorePill { transition: transform 0.3s ease; }
+
+@media (max-width: 768px) {
+  .heroTitle { font-size: 2.6rem; }
+  .hero::before, .hero::after { width: 320px; height: 320px; }
+  .spotlightCard { animation: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroBadge, .heroTitle, .heroDescription, .heroButton, .heroStats, .heroVisual,
+  .heroTitleGradient, .hero::before, .hero::after, .spotlightCard {
+    animation: none !important;
+  }
+}

@@ -41,14 +41,14 @@ export default function Footer() {
             </div>
           ))}
           {logos.map((logo, idx) => (
-            <div className="logo-img" key={`logo-2-${idx}`}>
+            <div className="logo-img" key={`logo-2-${idx}`} aria-hidden="true">
               <img
                 loading="lazy"
                 decoding="async"
                 src={logo.url}
                 height={logo.name === "fnatic" ? 48 : 28}
                 width={logo.name === "amd" ? 100 : 40}
-                alt={logo.name}
+                alt=""
                 style={{ objectFit: "contain" }}
               />
             </div>
