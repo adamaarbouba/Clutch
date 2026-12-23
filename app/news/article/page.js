@@ -142,7 +142,7 @@ function ArticleContent() {
             <p className={styles.quoteText}>
               "Chaque saison e-sportive apporte son lot de surprises, mais l'année 2026 s'annonce définitivement comme un tournant compétitif sans précédent."
             </p>
-            <span className={styles.quoteAuthor}>— Directeur des compétitions, Clutch</span>
+            <span className={styles.quoteAuthor}>Directeur des compétitions, Clutch</span>
           </blockquote>
 
           <p className={styles.paragraph}>

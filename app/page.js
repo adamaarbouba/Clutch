@@ -91,7 +91,7 @@ export default function Home() {
     fetchData();
   }, []);
 
-  // Live score ticker simulation — feels like a real game is happening
+  // Live score ticker simulation, feels like a real game is happening
   useEffect(() => {
     const clockInterval = setInterval(() => {
       setGameTime((prev) => {
