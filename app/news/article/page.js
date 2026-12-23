@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import styles from "../news.module.css";
@@ -11,6 +11,26 @@ function ArticleContent() {
 
   const [articles, setArticles] = useState([]);
   const [loading, setLoading] = useState(true);
+  const barRef = useRef(null);
+
+  useEffect(() => {
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const p = h > 0 ? Math.min(1, Math.max(0, window.scrollY / h)) : 0;
+      if (barRef.current) barRef.current.style.transform = `scaleX(${p})`;
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [loading]);
 
   useEffect(() => {
     async function fetchArticles() {
@@ -56,6 +76,7 @@ function ArticleContent() {
 
   return (
     <main style={{ minHeight: "100vh", backgroundColor: "#0a0a0f" }}>
+      <div ref={barRef} className={styles.progress} aria-hidden="true" />
       {/* Cinematic Article Hero Header */}
       <section className={styles.articleHero}>
         <div className={styles.articleHeroBg}>
@@ -83,7 +104,7 @@ function ArticleContent() {
                 {activeArticle.author ? activeArticle.author[0] : "S"}
               </div>
               <div>
-                <span style={{ fontSize: "0.8rem", color: "#a0a0a0", display: "block" }}>Rédigé par</span>
+                <span className={styles.authorLabel}>Rédigé par</span>
                 <span className={styles.authorName}>{activeArticle.author || "Staff E-Sport"}</span>
               </div>
             </div>
