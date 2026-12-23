@@ -1,6 +1,33 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+const AUTH_PAGES = ["/login", "/sign-up"];
+const NO_MARQUEE_PAGES = ["/contact", "/profile"];
 
 export default function Footer() {
+  const pathname = usePathname();
+  const [loggedIn, setLoggedIn] = useState(false);
+
+  // Same source of truth as the header: the "user" entry in localStorage.
+  useEffect(() => {
+    const sync = () => setLoggedIn(Boolean(localStorage.getItem("user")));
+    sync();
+    window.addEventListener("authChange", sync);
+    window.addEventListener("storage", sync);
+    return () => {
+      window.removeEventListener("authChange", sync);
+      window.removeEventListener("storage", sync);
+    };
+  }, []);
+
+  const isAuthPage = AUTH_PAGES.includes(pathname);
+  const showMarquee = !isAuthPage && !NO_MARQUEE_PAGES.includes(pathname);
+  // A "create an account" banner makes no sense when you are signed in, or already on the contact page.
+  const showCta = !loggedIn && pathname !== "/contact";
+
   const logos = [
     { name: "team-liquid", url: "https://escharts.com/img/partners/landing/team-liquid.svg" },
     { name: "esl", url: "https://escharts.com/img/partners/landing/esl.svg" },
@@ -22,9 +49,21 @@ export default function Footer() {
     { name: "riotgames", url: "https://cdn.simpleicons.org/riotgames" }
   ];
 
+  if (isAuthPage) {
+    return (
+      <footer className="footer-slim">
+        <Link href="/" className="footer-slim-brand">
+          <span className="logo-text">Clutch</span> <span className="logo-accent">E-Sport</span>
+        </Link>
+        <p className="footer-copyright">© 2026 Clutch. Tous droits réservés.</p>
+      </footer>
+    );
+  }
+
   return (
     <>
       {/* Infinite Partner Logos Marquee Section (Above Footer) */}
+      {showMarquee && (
       <div className="logo-container">
         <div className="logo-track">
           {logos.map((logo, idx) => (
@@ -41,28 +80,38 @@ export default function Footer() {
             </div>
           ))}
           {logos.map((logo, idx) => (
-            <div className="logo-img" key={`logo-2-${idx}`}>
+            <div className="logo-img" key={`logo-2-${idx}`} aria-hidden="true">
               <img
                 loading="lazy"
                 decoding="async"
                 src={logo.url}
                 height={logo.name === "fnatic" ? 48 : 28}
                 width={logo.name === "amd" ? 100 : 40}
-                alt={logo.name}
+                alt=""
                 style={{ objectFit: "contain" }}
               />
             </div>
           ))}
         </div>
       </div>
+      )}
 
       <footer id="contact" className="footer">
         <div className="container">
+          {showCta && (
+          <div className="footer-cta">
+            <div>
+              <span className="footer-cta-kicker">Prêt à jouer ?</span>
+              <p className="footer-cta-title">Rejoins la compétition dès aujourd&apos;hui.</p>
+            </div>
+            <Link href="/sign-up" className="footer-cta-btn">Créer mon compte</Link>
+          </div>
+          )}
           <div className="footer-content">
             <div className="footer-brand">
               <div className="logo" style={{ marginBottom: "1.5rem" }}>
                 <Link href="/">
-                  <span className="logo-text">NextLevel</span>
+                  <span className="logo-text">Clutch</span>
                   <span className="logo-accent">E-Sport</span>
                 </Link>
               </div>
@@ -105,8 +154,9 @@ export default function Footer() {
 
           <div className="footer-bottom">
             <p className="footer-copyright">
-              © 2026 NextLevel E-Sport. Tous droits réservés.
+              © 2026 Clutch. Tous droits réservés.
             </p>
+            <a href="#top" className="footer-top" aria-label="Retour en haut">↑ Haut de page</a>
           </div>
         </div>
       </footer>

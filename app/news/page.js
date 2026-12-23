@@ -42,83 +42,78 @@ export default function News() {
   const featuredArticle = isDefaultView && filteredNews.length > 0 ? filteredNews[0] : null;
   const gridArticles = featuredArticle ? filteredNews.slice(1) : filteredNews;
 
+  const arrow = (
+    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+    </svg>
+  );
+  const trending = newsList.slice(0, 3);
+
   return (
-    <section id="news" className={`${styles.section} ${styles.sectionDark}`}>
+    <main id="news" className={styles.page}>
       <div className={styles.container}>
-        <div className={styles.sectionHeader}>
-          <h2 className={styles.sectionTitle}>Actualités E-Sport</h2>
-          <p className={styles.sectionDescription}>
+        <header className={styles.masthead}>
+          <span className={styles.kicker}>Clutch Media</span>
+          <h1 className={styles.bigTitle}>Actualités <span>E-Sport</span></h1>
+          <p className={styles.lead}>
             Suivez les derniers patchs, résultats de tournois et actualités de transferts.
           </p>
-        </div>
+        </header>
 
-        {/* Featured Article Spotlight */}
+        {loading && <div className={styles.heroGrid}><div className={styles.skeleton} style={{ minHeight: 480 }} /><div className={styles.skeleton} style={{ minHeight: 480 }} /></div>}
+
         {featuredArticle && !loading && (
-          <div className={styles.featuredCard}>
-            <div className={styles.featuredImage}>
+          <div className={styles.heroGrid}>
+            <Link href={`/news/article?slug=${featuredArticle.slug}`} className={styles.featured}>
               <img src={featuredArticle.image} alt={featuredArticle.title} />
-              <span className={styles.featuredBadge}>{featuredArticle.category}</span>
-            </div>
-            <div className={styles.featuredContent}>
-              <div className={styles.featuredMeta}>
-                <span className={styles.featuredGameBadge}>{featuredArticle.game || "E-Sport"}</span>
-                <span>{featuredArticle.date}</span>
-                <span>•</span>
-                <span>{featuredArticle.readTime || "5 min read"}</span>
+              <div className={styles.featuredInner}>
+                <span className={styles.chip}>{featuredArticle.category}</span>
+                <h2 className={styles.featuredTitle}>{featuredArticle.title}</h2>
+                <p className={styles.featuredExcerpt}>{featuredArticle.excerpt}</p>
+                <div className={styles.meta}>
+                  <span className={styles.game}>{featuredArticle.game || "E-Sport"}</span>
+                  <span>•</span>
+                  <span>{featuredArticle.date}</span>
+                  <span>•</span>
+                  <span>{featuredArticle.readTime || "5 min de lecture"}</span>
+                </div>
+                <span className={styles.cta}>Lire l'article {arrow}</span>
               </div>
-              <h3 className={styles.featuredTitle}>{featuredArticle.title}</h3>
-              <p className={styles.featuredExcerpt}>{featuredArticle.excerpt}</p>
-              <Link href={`/news/article?slug=${featuredArticle.slug}`} className={styles.featuredBtn}>
-                Lire l'article
-                <svg
-                  style={{ width: "16px", height: "16px" }}
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    d="M14 5l7 7m0 0l-7 7m7-7H3"
-                  ></path>
-                </svg>
-              </Link>
-            </div>
+            </Link>
+            <aside className={styles.trending}>
+              <h3 className={styles.trendHead}><span className={styles.trendDot} />Tendances</h3>
+              {trending.map((t, i) => (
+                <Link key={t.id} href={`/news/article?slug=${t.slug}`} className={styles.trendItem}>
+                  <span className={styles.trendNum}>{String(i + 1).padStart(2, "0")}</span>
+                  <div>
+                    <span className={styles.trendMeta}>{t.category} • {t.date}</span>
+                    <h4 className={styles.trendTitle}>{t.title}</h4>
+                  </div>
+                </Link>
+              ))}
+            </aside>
           </div>
         )}
 
-        {/* Filters and Search Bar - UI Redesign & Rearrangement */}
-        <div className={styles.newsFilterWrapper}>
-          <div className={styles.newsSearchBox}>
-            <svg
-              className={styles.newsSearchIcon}
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-              ></path>
+        <div className={styles.toolbar}>
+          <div className={styles.search}>
+            <svg className={styles.searchIcon} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
             </svg>
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Rechercher des articles..."
-              className={styles.newsSearchInput}
+              className={styles.searchInput}
             />
           </div>
-
-          <div className={styles.newsTagPills}>
+          <div className={styles.pills}>
             {categories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setSelectedTag(cat)}
-                className={`${styles.newsTagPill} ${selectedTag === cat ? styles.active : ""}`}
+                className={`${styles.pill} ${selectedTag === cat ? styles.active : ""}`}
               >
                 {cat}
               </button>
@@ -127,38 +122,32 @@ export default function News() {
         </div>
 
         {loading ? (
-          <div style={{ textAlign: "center", color: "#a0a0a0", padding: "3rem" }}>
-            Chargement des actualités...
-          </div>
+          <div className={styles.state}>Chargement des actualités...</div>
         ) : gridArticles.length === 0 && !featuredArticle ? (
-          <div style={{ textAlign: "center", color: "#a0a0a0", padding: "3rem" }}>
-            Aucun article ne correspond à votre recherche.
-          </div>
+          <div className={styles.state}>Aucun article ne correspond à votre recherche.</div>
         ) : (
-          <div className={styles.newsGrid}>
-            {gridArticles.map((item) => (
-              <div key={item.id} className={styles.newsCard}>
-                <div className={styles.newsImage}>
+          <div className={styles.grid}>
+            {gridArticles.map((item, i) => (
+              <Link key={item.id} href={`/news/article?slug=${item.slug}`} className={styles.card} style={{ "--i": i }}>
+                <div className={styles.thumb}>
                   <img src={item.image} alt={item.title} />
-                  <span className={styles.newsBadge}>{item.category}</span>
+                  <span className={styles.chip}>{item.category}</span>
                 </div>
-                <div className={styles.newsContent}>
-                  <div className={styles.newsMeta}>
-                    <span style={{ color: "#3b82f6", fontWeight: "700" }}>{item.game || "Général"}</span>
+                <div className={styles.cardBody}>
+                  <div className={styles.meta}>
+                    <span className={styles.game}>{item.game || "Général"}</span>
                     <span>•</span>
                     <span>{item.date}</span>
                   </div>
-                  <h3 className={styles.newsTitle}>{item.title}</h3>
-                  <p className={styles.newsDescription}>{item.excerpt}</p>
-                  <Link href={`/news/article?slug=${item.slug}`} className={styles.newsLink}>
-                    Lire la suite
-                  </Link>
+                  <h3 className={styles.cardTitle}>{item.title}</h3>
+                  <p className={styles.cardText}>{item.excerpt}</p>
+                  <span className={styles.more}>Lire la suite {arrow}</span>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         )}
       </div>
-    </section>
+    </main>
   );
 }

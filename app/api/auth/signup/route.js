@@ -17,7 +17,7 @@ export async function POST(request) {
       firstName,
       lastName,
       role: "Duelist",
-      bio: "Joueur passionné de NextLevel E-Sport. En route vers le sommet !",
+      bio: "Joueur passionné de Clutch. En route vers le sommet !",
     };
 
     return NextResponse.json(user);

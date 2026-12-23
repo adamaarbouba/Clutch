@@ -1,4 +1,6 @@
-# NextLevel E-Sport (Modernized with Next.js)
+# Clutch (Modernized with Next.js)
+
+*Formerly NextLevel E-Sport.*
 
 Ce projet est une plateforme moderne dédiée à l’univers e-sport et gaming compétitif, initialement basée sur une maquette Figma et migrée vers **Next.js (App Router)** pour offrir de meilleures performances et une structure de composants réutilisables.
 

@@ -18,7 +18,7 @@ export async function POST(request) {
       firstName: username.charAt(0).toUpperCase() + username.slice(1),
       lastName: "Player",
       role: "Duelist",
-      bio: "Joueur passionné de NextLevel E-Sport. En route vers le sommet !",
+      bio: "Joueur passionné de Clutch. En route vers le sommet !",
     };
 
     return NextResponse.json(user);

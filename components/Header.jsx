@@ -2,12 +2,42 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export default function Header() {
   const pathname = usePathname();
   const router = useRouter();
   const [user, setUser] = useState(null);
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const progressRef = useRef(null);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (progressRef.current) {
+        progressRef.current.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
+      }
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? "hidden" : "";
+    const onKey = (e) => e.key === "Escape" && setMenuOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [menuOpen]);
 
   useEffect(() => {
     // Initial check
@@ -45,16 +75,28 @@ export default function Header() {
   ];
 
   return (
-    <header className="header">
+    <header className={`header ${scrolled ? "header-scrolled" : ""}`}>
       <div className="container">
         <div className="header-content">
           <div className="logo">
             <Link href="/">
-              <span className="logo-text">NextLevel</span>
+              <span className="logo-text">Clutch</span>
               <span className="logo-accent">E-Sport</span>
             </Link>
           </div>
-          <nav className="nav">
+          <button
+            type="button"
+            className={`nav-toggle ${menuOpen ? "open" : ""}`}
+            aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"}
+            aria-expanded={menuOpen}
+            aria-controls="main-nav"
+            onClick={() => setMenuOpen((o) => !o)}
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+          <nav id="main-nav" className={`nav ${menuOpen ? "nav-open" : ""}`}>
             {navLinks.map((link) => {
               const isActive = pathname === link.href || (link.href !== "/" && pathname.startsWith(link.href));
               return (
@@ -111,6 +153,7 @@ export default function Header() {
           </nav>
         </div>
       </div>
+      <div className="scroll-progress" ref={progressRef} aria-hidden="true"></div>
     </header>
   );
 }
