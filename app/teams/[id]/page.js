@@ -2,7 +2,7 @@
 
 import { useEffect, useState, use } from "react";
 import Link from "next/link";
-import styles from "../../profile/profile.module.css";
+import styles from "../teams.module.css";
 
 export default function TeamProfile({ params }) {
   const { id } = use(params);
@@ -30,23 +30,19 @@ export default function TeamProfile({ params }) {
 
   if (loading) {
     return (
-      <main className={styles.profileContainer}>
-        <div style={{ color: "#a0a0a0", textAlign: "center", padding: "4rem" }}>
-          Chargement du profil d'équipe...
-        </div>
+      <main className={styles.detail}>
+        <div className={`${styles.skeleton} ${styles.loadingBox}`} role="status" aria-label="Chargement du profil d'équipe" />
       </main>
     );
   }
 
   if (!team) {
     return (
-      <main className={styles.profileContainer}>
-        <div className={styles.widgetCard} style={{ textAlign: "center", padding: "4rem 2rem", maxWidth: "500px", margin: "40px auto" }}>
-          <h2 className={styles.widgetTitle} style={{ borderLeft: "none", paddingLeft: 0 }}>Équipe introuvable</h2>
-          <p style={{ color: "#a0a0b0", marginBottom: "2rem" }}>
-            L'équipe demandée n'existe pas ou a été dissoute.
-          </p>
-          <Link href="/teams" className={styles.btn} style={{ textDecoration: "none", display: "inline-block" }}>
+      <main className={styles.detail}>
+        <div className={styles.notFound}>
+          <h2>Équipe introuvable</h2>
+          <p>L'équipe demandée n'existe pas ou a été dissoute.</p>
+          <Link href="/teams" className={styles.teamButton}>
             Retour au classement
           </Link>
         </div>
@@ -55,90 +51,91 @@ export default function TeamProfile({ params }) {
   }
 
   const roster = team.roster || [];
-  const winrate = Math.round((team.wins / (team.wins + team.losses)) * 100);
+  const total = team.wins + team.losses;
+  const winrate = total > 0 ? Math.round((team.wins / total) * 100) : 0;
+  const stats = [
+    { label: "Classement Général", value: `#${team.rank}` },
+    { label: "Victoires", value: team.wins, cls: styles.valGreen },
+    { label: "Défaites", value: team.losses, cls: styles.valRed },
+    { label: "Taux de Victoire", value: `${winrate}%` },
+  ];
 
   return (
-    <main className={styles.profileContainer}>
-      {/* Back button */}
-      <div style={{ marginBottom: "1.5rem" }}>
-        <Link href="/teams" style={{ color: "#3b82f6", textDecoration: "none", fontWeight: 700, display: "inline-flex", alignItems: "center", gap: "0.5rem" }}>
-          <svg style={{ width: "16px", height: "16px", transform: "rotate(180deg)" }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
-          </svg>
-          Retour au classement
-        </Link>
-      </div>
+    <main className={styles.detail}>
+      <div className={styles.glowA} aria-hidden="true" />
+      <div className={styles.glowB} aria-hidden="true" />
 
-      {/* Profile Banner / Header */}
-      <div className={styles.profileHeader}>
-        <div style={{ width: "120px", height: "120px", background: "rgba(0, 0, 0, 0.4)", borderRadius: "20px", display: "flex", alignItems: "center", justifyContent: "center", border: "1px solid rgba(59, 130, 246, 0.2)", padding: "10px", flexShrink: 0 }}>
-          <img
-            src={team.logo}
-            alt={team.name}
-            style={{ width: "100%", height: "100%", objectFit: "contain" }}
-          />
-        </div>
-        <div className={styles.profileInfo}>
-          <span className={styles.profileRole}>{team.game} • Europe</span>
-          <h1 className={styles.profileName}>{team.name}</h1>
-          <p className={styles.profileBio}>
-            Équipe professionnelle engagée dans le championnat Clutch.
-          </p>
-        </div>
-      </div>
+      <Link href="/teams" className={styles.back}>
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+        </svg>
+        Retour au classement
+      </Link>
 
-      <div className={styles.profileGridSingle}>
-        {/* Main Team Info */}
-        <div className={styles.widgetCard}>
-          <h2 className={styles.widgetTitle}>Statistiques de Compétition</h2>
-          <div className={styles.statsGrid}>
-            <div className={styles.statItem}>
-              <span className={styles.statLabel}>Classement Général</span>
-              <span className={styles.statValue}>#{team.rank}</span>
-            </div>
-            <div className={styles.statItem}>
-              <span className={styles.statLabel}>Victoires</span>
-              <span className={styles.statValue}>{team.wins}</span>
-            </div>
-            <div className={styles.statItem}>
-              <span className={styles.statLabel}>Défaites</span>
-              <span className={styles.statValue}>{team.losses}</span>
-            </div>
-            <div className={styles.statItem}>
-              <span className={styles.statLabel}>Taux de Victoire</span>
-              <span className={styles.statValue}>{winrate}%</span>
-            </div>
+      <div className={styles.banner}>
+        <span className={styles.bannerRank} aria-hidden="true">#{team.rank}</span>
+        <div className={styles.bannerLogo}>
+          <img src={team.logo} alt={team.name} />
+        </div>
+        <div className={styles.bannerInfo}>
+          <div className={styles.bannerTags}>
+            <span className={styles.tag}>{team.game}</span>
+            <span className={styles.tag}>Europe</span>
+            {team.rank <= 3 && <span className={`${styles.tag} ${styles.tagGold}`}>Top {team.rank}</span>}
           </div>
+          <h1 className={styles.bannerName}>{team.name}</h1>
+          <p className={styles.bannerBio}>Équipe professionnelle engagée dans le championnat Clutch.</p>
         </div>
+      </div>
 
-        {/* Roster Grid */}
-        <div className={styles.widgetCard}>
-          <h2 className={styles.widgetTitle}>Membres de l'équipe (Roster)</h2>
-          <div className={styles.rosterGrid}>
-            {roster.map((player) => (
-              <div key={player.name} className={styles.playerCard}>
-                <div className={styles.playerRank}>{player.rank}</div>
-                <div
-                  className={styles.playerPhoto}
-                  style={{ backgroundImage: `url(${player.img})` }}
-                />
+      <div className={styles.statsRow}>
+        {stats.map((s, i) => (
+          <div key={s.label} className={styles.statCard} style={{ "--i": i }}>
+            <span className={styles.statCardLabel}>{s.label}</span>
+            <span className={`${styles.statCardValue} ${s.cls || ""}`}>{s.value}</span>
+          </div>
+        ))}
+      </div>
+
+      <section className={styles.panel}>
+        <h2 className={styles.panelTitle}>Statistiques de Compétition</h2>
+        <div className={styles.record} role="img" aria-label={`${team.wins} victoires, ${team.losses} défaites`}>
+          <div className={styles.recordWin} style={{ "--w": `${winrate}%` }} />
+          <div className={styles.recordLoss} />
+        </div>
+        <div className={styles.recordLegend}>
+          <span><strong>{team.wins}</strong> victoires</span>
+          <span><strong>{team.losses}</strong> défaites</span>
+        </div>
+      </section>
+
+      <section className={styles.panel}>
+        <h2 className={styles.panelTitle}>Membres de l'équipe (Roster)</h2>
+        <div className={styles.rosterGrid}>
+          {roster.map((player, i) => (
+            <div key={player.name} className={styles.player} style={{ "--i": i }}>
+              <span className={styles.playerRank}>{player.rank}</span>
+              <div className={styles.playerPhotoWrap}>
+                <div className={styles.playerPhoto} style={{ backgroundImage: `url(${player.img})` }} />
+              </div>
+              <div className={styles.playerBody}>
                 <h3 className={styles.playerName}>{player.name}</h3>
                 <span className={styles.playerRole}>{player.role}</span>
-                <div style={{ display: "flex", gap: "1rem", justifyContent: "center", width: "100%", borderTop: "1px solid rgba(255, 255, 255, 0.05)", paddingTop: "0.75rem", fontSize: "0.85rem" }}>
-                  <div>
-                    <div style={{ color: "#a0a0b0" }}>Winrate</div>
-                    <strong style={{ color: "#ffffff" }}>{player.winrate}</strong>
+                <div className={styles.playerStats}>
+                  <div className={styles.playerStat}>
+                    <span>Winrate</span>
+                    <strong>{player.winrate}</strong>
                   </div>
-                  <div>
-                    <div style={{ color: "#a0a0b0" }}>KDA</div>
-                    <strong style={{ color: "#ffffff" }}>{player.kda}</strong>
+                  <div className={styles.playerStat}>
+                    <span>KDA</span>
+                    <strong>{player.kda}</strong>
                   </div>
                 </div>
               </div>
-            ))}
-          </div>
+            </div>
+          ))}
         </div>
-      </div>
+      </section>
     </main>
   );
 }

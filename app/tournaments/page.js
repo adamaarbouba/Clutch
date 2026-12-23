@@ -15,6 +15,13 @@ export default function Tournaments() {
   const [emailInput, setEmailInput] = useState("");
 
   useEffect(() => {
+    if (!selectedTournament) return;
+    const onKey = (e) => e.key === "Escape" && setSelectedTournament(null);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [selectedTournament]);
+
+  useEffect(() => {
     async function fetchTournaments() {
       try {
         const res = await fetch("/api/tournaments");
@@ -61,8 +68,14 @@ export default function Tournaments() {
   return (
     <section id="tournaments" className={styles.section} style={{ paddingTop: "120px" }}>
       <div className={styles.container}>
+        <div className={styles.glowA} aria-hidden="true" />
+        <div className={styles.glowB} aria-hidden="true" />
         <div className={styles.sectionHeader}>
-          <h2 className={styles.sectionTitle}>Tournaments</h2>
+          <span className={styles.eyebrow}>
+            <span className={styles.eyebrowDot} />
+            {loading ? "Chargement" : `${tournaments.filter((t) => t.status === "live").length} en direct · ${tournaments.length} tournois`}
+          </span>
+          <h1 className={styles.sectionTitle}>Tournaments</h1>
           <p className={styles.sectionDescription}>
             Regardez les meilleures batailles d'E-Sport se dérouler en direct devant vous maintenant.
           </p>
@@ -73,7 +86,7 @@ export default function Tournaments() {
           <div className={styles.featuredCard}>
             <div className={styles.featuredImage}>
               <img src={featuredTournament.image} alt={featuredTournament.title} />
-              <span className={styles.featuredBadge}>En Direct</span>
+              <span className={styles.featuredBadge}><span className={styles.liveDot} />En Direct</span>
             </div>
             <div className={styles.featuredContent}>
               <div className={styles.featuredMeta}>
@@ -86,7 +99,7 @@ export default function Tournaments() {
               <div className={styles.featuredInfoGrid}>
                 <div className={styles.featuredInfoItem}>
                   <span className={styles.featuredInfoLabel}>Prize Pool</span>
-                  <span className={styles.featuredInfoVal}>{featuredTournament.prizePool}</span>
+                  <span className={`${styles.featuredInfoVal} ${styles.prize}`}>{featuredTournament.prizePool}</span>
                 </div>
                 <div className={styles.featuredInfoItem}>
                   <span className={styles.featuredInfoLabel}>Équipes</span>
@@ -98,14 +111,13 @@ export default function Tournaments() {
                 </div>
               </div>
 
-              <div style={{ display: "flex", gap: "1rem" }}>
+              <div className={styles.featuredActions}>
                 <Link href="/live" className={styles.featuredBtn}>
                   Regarder le direct
                 </Link>
                 <button
                   onClick={() => handleOpenDetails(featuredTournament)}
                   className={styles.tournamentButton}
-                  style={{ alignSelf: "center", height: "100%", padding: "0.9rem 1.5rem" }}
                 >
                   Détails & Bracket
                 </button>
@@ -137,18 +149,21 @@ export default function Tournaments() {
         </div>
 
         {loading ? (
-          <div style={{ textAlign: "center", color: "#a0a0a0", padding: "3rem" }}>
-            Chargement des tournois...
+          <div className={styles.tournamentsGrid} role="status" aria-label="Chargement des tournois">
+            {[0, 1, 2].map((i) => (
+              <div key={i} className={styles.skeleton} />
+            ))}
           </div>
         ) : gridTournaments.length === 0 && !featuredTournament ? (
-          <div style={{ textAlign: "center", color: "#a0a0a0", padding: "3rem" }}>
+          <div className={styles.empty}>
             Aucun tournoi trouvé pour cette catégorie.
           </div>
         ) : (
           <div className={styles.tournamentsGrid}>
-            {gridTournaments.map((tournament) => (
+            {gridTournaments.map((tournament, i) => (
               <div
                 key={tournament.id}
+                style={{ "--i": i }}
                 className={`${styles.tournamentCard} ${
                   tournament.status === "live" ? styles.liveCard : styles.upcomingCard
                 }`}
@@ -156,6 +171,7 @@ export default function Tournaments() {
                 <div className={styles.tournamentImage}>
                   <img src={tournament.image} alt={tournament.title} />
                   <div className={`${styles.tournamentBadge} ${styles[tournament.status]}`}>
+                    {tournament.status === "live" && <span className={styles.liveDot} />}
                     {tournament.status === "live" ? "Direct" : "À Venir"}
                   </div>
                 </div>
@@ -178,7 +194,7 @@ export default function Tournaments() {
                       <svg className={styles.infoIcon} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                       </svg>
-                      <span>{tournament.prizePool}</span>
+                      <span className={styles.prizeSmall}>{tournament.prizePool}</span>
                     </div>
                   </div>
 
@@ -213,7 +229,7 @@ export default function Tournaments() {
       {/* --- High-Tech Brackets Details Modal Popup --- */}
       {selectedTournament && (
         <div className={styles.modalOverlay} onClick={handleCloseDetails}>
-          <div className={styles.modalContent} onClick={(e) => e.stopPropagation()}>
+          <div className={styles.modalContent} role="dialog" aria-modal="true" aria-label={selectedTournament.title} onClick={(e) => e.stopPropagation()}>
             
             {/* Modal Header */}
             <div className={styles.modalHeader}>
@@ -221,7 +237,7 @@ export default function Tournaments() {
                 <img src={selectedTournament.image} alt={selectedTournament.title} />
               </div>
               <div className={styles.modalHeaderOverlay}></div>
-              <button className={styles.modalCloseBtn} onClick={handleCloseDetails}>
+              <button className={styles.modalCloseBtn} onClick={handleCloseDetails} aria-label="Fermer">
                 ✕
               </button>
               
