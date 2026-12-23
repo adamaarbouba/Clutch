@@ -82,7 +82,7 @@ export default function TeamProfile({ params }) {
           <span className={styles.profileRole}>{team.game} • Europe</span>
           <h1 className={styles.profileName}>{team.name}</h1>
           <p className={styles.profileBio}>
-            Équipe professionnelle engagée dans le championnat NextLevel E-Sport.
+            Équipe professionnelle engagée dans le championnat Clutch.
           </p>
         </div>
       </div>

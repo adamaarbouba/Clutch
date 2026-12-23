@@ -16,7 +16,7 @@ const rajdhani = Rajdhani({
 });
 
 export const metadata = {
-  title: "NextLevel E-Sport - Rejoignez la compétition",
+  title: "Clutch - Rejoignez la compétition",
   description: "Affrontez les meilleurs joueurs, participez à des tournois épiques et devenez une légende de l'e-sport.",
 };
 

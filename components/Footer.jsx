@@ -62,7 +62,7 @@ export default function Footer() {
             <div className="footer-brand">
               <div className="logo" style={{ marginBottom: "1.5rem" }}>
                 <Link href="/">
-                  <span className="logo-text">NextLevel</span>
+                  <span className="logo-text">Clutch</span>
                   <span className="logo-accent">E-Sport</span>
                 </Link>
               </div>
@@ -105,7 +105,7 @@ export default function Footer() {
 
           <div className="footer-bottom">
             <p className="footer-copyright">
-              © 2026 NextLevel E-Sport. Tous droits réservés.
+              © 2026 Clutch. Tous droits réservés.
             </p>
           </div>
         </div>

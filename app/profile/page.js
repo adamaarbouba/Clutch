@@ -24,7 +24,7 @@ export default function Profile() {
       setFirstName(parsed.firstName || parsed.username?.split(" ")[0] || "");
       setLastName(parsed.lastName || parsed.username?.split(" ")[1] || "");
       setRole(parsed.role || "Duelist");
-      setBio(parsed.bio || "Joueur passionné de NextLevel E-Sport. En route vers le sommet !");
+      setBio(parsed.bio || "Joueur passionné de Clutch. En route vers le sommet !");
     }
     setLoading(false);
   }, []);

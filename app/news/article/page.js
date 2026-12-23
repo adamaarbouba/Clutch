@@ -121,11 +121,11 @@ function ArticleContent() {
             <p className={styles.quoteText}>
               "Chaque saison e-sportive apporte son lot de surprises, mais l'année 2026 s'annonce définitivement comme un tournant compétitif sans précédent."
             </p>
-            <span className={styles.quoteAuthor}>— Directeur des compétitions, NextLevel</span>
+            <span className={styles.quoteAuthor}>— Directeur des compétitions, Clutch</span>
           </blockquote>
 
           <p className={styles.paragraph}>
-            Restez connectés sur NextLevel E-Sport pour suivre toutes les retransmissions en direct, consulter les fiches détaillées des équipes et obtenir les analyses de nos experts en temps réel.
+            Restez connectés sur Clutch pour suivre toutes les retransmissions en direct, consulter les fiches détaillées des équipes et obtenir les analyses de nos experts en temps réel.
           </p>
         </div>
 

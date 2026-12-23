@@ -253,7 +253,7 @@ export default function Home() {
                 About <span className={styles.aboutTitleGradient}>Us</span>
               </h2>
               <p className={styles.aboutDescription}>
-                NextLevel E-Sport est la plateforme compétitive de nouvelle génération.
+                Clutch est la plateforme compétitive de nouvelle génération.
                 Nous organisons, diffusons et suivons les plus grands tournois e-sports
                 mondiaux pour offrir aux passionnés une immersion totale. Rejoignez-nous
                 pour repousser vos limites.

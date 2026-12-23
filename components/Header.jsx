@@ -50,7 +50,7 @@ export default function Header() {
         <div className="header-content">
           <div className="logo">
             <Link href="/">
-              <span className="logo-text">NextLevel</span>
+              <span className="logo-text">Clutch</span>
               <span className="logo-accent">E-Sport</span>
             </Link>
           </div>
