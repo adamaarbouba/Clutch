@@ -25,7 +25,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="fr" className={`${orbitron.variable} ${rajdhani.variable}`} suppressHydrationWarning>
       <body>
-        <div className="app-wrapper">
+        <div className="app-wrapper" id="top">
           <ScrollReveal />
           <Header />
           <main className="main-content">

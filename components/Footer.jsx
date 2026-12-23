@@ -58,6 +58,13 @@ export default function Footer() {
 
       <footer id="contact" className="footer">
         <div className="container">
+          <div className="footer-cta">
+            <div>
+              <span className="footer-cta-kicker">Prêt à jouer ?</span>
+              <p className="footer-cta-title">Rejoins la compétition dès aujourd&apos;hui.</p>
+            </div>
+            <Link href="/sign-up" className="footer-cta-btn">Créer mon compte</Link>
+          </div>
           <div className="footer-content">
             <div className="footer-brand">
               <div className="logo" style={{ marginBottom: "1.5rem" }}>
@@ -107,6 +114,7 @@ export default function Footer() {
             <p className="footer-copyright">
               © 2026 Clutch. Tous droits réservés.
             </p>
+            <a href="#top" className="footer-top" aria-label="Retour en haut">↑ Haut de page</a>
           </div>
         </div>
       </footer>

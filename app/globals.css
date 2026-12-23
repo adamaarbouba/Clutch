@@ -639,3 +639,119 @@ button:disabled {
   padding-left: 16px;
   padding-right: 16px;
 }
+
+/* ===================================================================
+   Shell v2: premium header, reveal failsafe, richer footer
+   =================================================================== */
+/* A reveal can never stay hidden: if the observer has not fired after 2.5s, show it */
+[data-reveal="out"] {
+  animation: reveal-failsafe 0.6s ease 2.5s forwards;
+}
+@keyframes reveal-failsafe {
+  to { opacity: 1; translate: 0 0; }
+}
+
+.header {
+  background: linear-gradient(180deg, rgba(10, 10, 15, 0.85), rgba(10, 10, 15, 0.55));
+}
+@media (min-width: 769px) {
+  .header .header-content { height: 84px; }
+}
+.header.header-scrolled .header-content { height: 62px; }
+.logo { font-size: 1.45rem; letter-spacing: 0.01em; }
+.logo-text { text-shadow: 0 0 24px rgba(96, 165, 250, 0.35); }
+
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--blue), var(--violet), var(--pink));
+  transform-origin: left;
+  transform: scaleX(0);
+  box-shadow: 0 0 12px rgba(139, 92, 246, 0.7);
+  z-index: 2;
+}
+
+@media (min-width: 769px) {
+  .nav { gap: 0.35rem; padding: 0.35rem; border-radius: 999px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); }
+  .nav .nav-link {
+    padding: 0.5rem 1.1rem;
+    border-radius: 999px;
+    color: #b8b8c8;
+    font-size: 0.95rem;
+    letter-spacing: 0.03em;
+    transition: color 0.3s ease, background 0.3s ease, transform 0.3s var(--ease-out);
+  }
+  .nav .nav-link::after { display: none; }
+  .nav .nav-link:hover { color: #fff; background: rgba(139, 92, 246, 0.16); transform: translateY(-1px); }
+  .nav .nav-link.active {
+    color: #fff;
+    text-shadow: none;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.5), rgba(139, 92, 246, 0.5));
+    box-shadow: 0 0 18px rgba(139, 92, 246, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  }
+  /* last link (S'inscrire / Déconnexion) reads as a call to action */
+  .nav .nav-link:last-child:not(.active) { color: #fff; background: linear-gradient(135deg, #3b82f6, #8b5cf6); }
+  .nav .nav-link:last-child:not(.active):hover { filter: brightness(1.15); box-shadow: 0 6px 20px rgba(59, 130, 246, 0.45); }
+}
+@media (max-width: 768px) {
+  .nav .nav-link.active { color: #fff; border-bottom-color: #8b5cf6; }
+}
+
+/* Footer */
+.footer {
+  background: linear-gradient(180deg, rgba(18, 18, 32, 0.85), rgba(8, 8, 14, 0.9));
+}
+.footer-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  padding: 2rem 2.25rem;
+  margin-bottom: 2.5rem;
+  border-radius: 20px;
+  background:
+    radial-gradient(80% 140% at 0% 0%, rgba(59, 130, 246, 0.3), transparent 60%),
+    radial-gradient(80% 140% at 100% 100%, rgba(236, 72, 153, 0.28), transparent 60%),
+    rgba(20, 20, 34, 0.8);
+  border: 1px solid rgba(139, 92, 246, 0.35);
+}
+.footer-cta-kicker {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #93c5fd;
+}
+.footer-cta-title {
+  font-family: var(--font-orbitron), sans-serif;
+  font-size: clamp(1.15rem, 2.4vw, 1.7rem);
+  font-weight: 800;
+  color: #fff;
+  margin-top: 0.3rem;
+  line-height: 1.25;
+}
+.footer-cta-btn {
+  padding: 0.9rem 1.8rem;
+  border-radius: 12px;
+  background: #fff;
+  color: #0a0a0f;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.3s var(--ease-out), box-shadow 0.3s ease;
+}
+.footer-cta-btn:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(139, 92, 246, 0.5); }
+.footer-bottom { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.footer-top { color: #93c5fd; text-decoration: none; font-size: 0.875rem; font-weight: 600; transition: transform 0.3s var(--ease-out), color 0.3s; }
+.footer-top:hover { color: #fff; transform: translateY(-3px); }
+.footer-link:hover { color: #fff; }
+.logo-container { box-shadow: inset 0 0 60px rgba(59, 130, 246, 0.06); }
+@media (max-width: 768px) {
+  .footer-cta { padding: 1.5rem; }
+  .footer-bottom { justify-content: center; text-align: center; }
+}
+
+.header .container { padding-top: 0; padding-bottom: 0; }
