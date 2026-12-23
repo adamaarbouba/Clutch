@@ -69,47 +69,9 @@
 
 .layout {
   position: relative;
-  display: grid;
-  grid-template-columns: 0.8fr 1.2fr;
-  gap: 2rem;
   width: 100%;
-  max-width: 1040px;
-  align-items: start;
+  max-width: 640px;
 }
-
-.infoCol { display: flex; flex-direction: column; gap: 1rem; }
-
-.infoCard {
-  display: flex; align-items: center; gap: 1.1rem;
-  padding: 1.25rem 1.4rem;
-  border-radius: 18px;
-  background: rgba(13, 13, 22, 0.75);
-  border: 1px solid rgba(139, 92, 246, 0.2);
-  backdrop-filter: blur(10px);
-  animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-}
-.infoCard:hover {
-  transform: translateX(8px);
-  border-color: rgba(96, 165, 250, 0.6);
-  box-shadow: 0 12px 36px rgba(59, 130, 246, 0.2);
-}
-.infoIcon {
-  flex: none; width: 48px; height: 48px;
-  display: grid; place-items: center;
-  border-radius: 14px;
-  color: #fff;
-  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
-  box-shadow: 0 8px 20px rgba(139, 92, 246, 0.4);
-  transition: transform 0.3s ease;
-}
-.infoCard:hover .infoIcon { transform: rotate(-8deg) scale(1.08); }
-.infoTitle {
-  font-family: var(--font-orbitron), sans-serif;
-  font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase;
-  color: #fff; margin: 0 0 0.25rem;
-}
-.infoText { color: #a0a0b0; margin: 0; font-size: 1.05rem; }
 
 .form {
   position: relative;
@@ -205,16 +167,12 @@
 }
 @keyframes spin { to { transform: rotate(360deg); } }
 
-@media (max-width: 860px) {
-  .layout { grid-template-columns: 1fr; }
-  .infoCol { flex-direction: column; }
-}
 @media (max-width: 480px) {
   .contactMain { padding: 140px 16px 60px; }
   .form { padding: 1.5rem 1.15rem; border-radius: 20px; }
   .glow { width: 400px; margin-left: -200px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .glow, .hero, .infoCard, .form, .status { animation: none; }
-  .infoCard, .btnS, .buttonIcon, .infoIcon { transition: none; }
+  .glow, .hero, .form, .status { animation: none; }
+  .btnS, .buttonIcon { transition: none; }
 }
