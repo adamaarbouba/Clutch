@@ -30,15 +30,15 @@ export default function TeamProfile({ params }) {
 
   if (loading) {
     return (
-      <main className={styles.detail}>
+      <div className={styles.detail}>
         <div className={`${styles.skeleton} ${styles.loadingBox}`} role="status" aria-label="Chargement du profil d'équipe" />
-      </main>
+      </div>
     );
   }
 
   if (!team) {
     return (
-      <main className={styles.detail}>
+      <div className={styles.detail}>
         <div className={styles.notFound}>
           <h2>Équipe introuvable</h2>
           <p>L'équipe demandée n'existe pas ou a été dissoute.</p>
@@ -46,7 +46,7 @@ export default function TeamProfile({ params }) {
             Retour au classement
           </Link>
         </div>
-      </main>
+      </div>
     );
   }
 
@@ -61,9 +61,10 @@ export default function TeamProfile({ params }) {
   ];
 
   return (
-    <main className={styles.detail}>
+    <div className={styles.detailWrap}>
       <div className={styles.glowA} aria-hidden="true" />
       <div className={styles.glowB} aria-hidden="true" />
+      <div className={styles.detail}>
 
       <Link href="/teams" className={styles.back}>
         <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -136,6 +137,7 @@ export default function TeamProfile({ params }) {
           ))}
         </div>
       </section>
-    </main>
+    </div>
+    </div>
   );
 }

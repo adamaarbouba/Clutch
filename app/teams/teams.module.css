@@ -507,6 +507,12 @@
 }
 
 /* ---------- Team detail ---------- */
+/* Full-width wrapper: lets the decorative glows bleed past the content column without causing horizontal scroll */
+.detailWrap {
+  position: relative;
+  width: 100%;
+  overflow-x: clip;
+}
 .detail {
   position: relative;
   max-width: 1100px;
